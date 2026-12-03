@@ -207,7 +207,7 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                           child: Container(
                             decoration: BoxDecoration(
                               color: isSelected
-                                  ? moodColor.withValues(alpha: 0.2)
+                                  ? moodColor
                                   : cardBg,
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
@@ -219,8 +219,8 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Container(
-                                  width: 38,
-                                  height: 38,
+                                  width: 106,
+                                  height: 106,
                                   decoration: BoxDecoration(
                                     color: moodColor,
                                     borderRadius: BorderRadius.circular(10),
