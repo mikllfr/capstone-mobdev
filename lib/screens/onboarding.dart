@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/mood_entry.dart';
@@ -195,24 +195,43 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               left: -35,
               top: 10,
               child: _CircleCharacter(
-                size: 165,
+                size: 350,
                 color: MoodStyle.colorFor(MoodType.bersemangat),
                 mood: MoodType.bersemangat,
               ),
             ),
             Positioned(
-              right: -30,
-              bottom: 5,
+              left: 150,
+              top: 150,
+              child: _SquareCharacter(
+                size: 82,
+                mood: MoodType.bersemangat,
+              ),
+            ),
+            Positioned(
+              right: -50,
+              top: 150,
               child: _CircleCharacter(
-                size: 175,
+                size: 350,
                 color: MoodStyle.colorFor(MoodType.tenang),
                 mood: MoodType.tenang,
               ),
             ),
-            _SquareCharacter(
-              size: 112,
-              mood: MoodType.senang,
-              elevation: 8,
+            Positioned(
+              right: 100,
+              top: 300,
+              child: _SquareCharacter(
+                size: 82,
+                mood: MoodType.tenang,
+              ),
+            ),
+            Positioned(
+              right: 645,
+              top: 100,
+              child: _SquareCharacter(
+                size: 250,
+                mood: MoodType.senang,
+              ),
             ),
           ],
         );
@@ -371,27 +390,26 @@ class _SquareCharacter extends StatelessWidget {
   const _SquareCharacter({
     required this.size,
     required this.mood,
-    this.elevation = 3,
+    this.elevation = 0,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: MoodStyle.colorFor(mood),
-        borderRadius: BorderRadius.circular(size * 0.24),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: elevation * 2,
-            offset: Offset(0, elevation),
-          ),
-        ],
-      ),
-      child: CustomPaint(
-        painter: _MoodFacePainter(mood),
+    return Material(
+      elevation: elevation,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(31)),
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: MoodStyle.colorFor(mood),
+          borderRadius: BorderRadius.circular(31),
+        ),
+        child: SvgPicture.asset(
+          MoodStyle.iconFor(mood),
+          width: size * 0.5,
+          height: size * 0.5,
+        ),
       ),
     );
   }
@@ -433,146 +451,11 @@ class _MoodFacePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     final h = size.height;
-
-    final strokePaint = Paint()
-      ..color = const Color(0xFF1F2328)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.05
-      ..strokeCap = StrokeCap.round;
-
-    final fillPaint = Paint()
-      ..color = const Color(0xFF1F2328)
-      ..style = PaintingStyle.fill;
-
-    final eyeRadius = w * 0.04;
-    final leftEye = Offset(w * 0.35, h * 0.43);
-    final rightEye = Offset(w * 0.65, h * 0.43);
-
-    switch (mood) {
-      case MoodType.senang:
-        canvas.drawCircle(leftEye, eyeRadius, fillPaint);
-        canvas.drawCircle(rightEye, eyeRadius, fillPaint);
-        canvas.drawArc(
-          Rect.fromCenter(
-            center: Offset(w * 0.5, h * 0.54),
-            width: w * 0.28,
-            height: h * 0.22,
-          ),
-          0.15,
-          math.pi - 0.3,
-          false,
-          strokePaint,
-        );
-        break;
-
-      case MoodType.sedih:
-        canvas.drawCircle(leftEye, eyeRadius, fillPaint);
-        canvas.drawCircle(rightEye, eyeRadius, fillPaint);
-        canvas.drawArc(
-          Rect.fromCenter(
-            center: Offset(w * 0.5, h * 0.68),
-            width: w * 0.26,
-            height: h * 0.18,
-          ),
-          math.pi + 0.2,
-          math.pi - 0.4,
-          false,
-          strokePaint,
-        );
-        final tearPaint = Paint()
-          ..color = const Color(0xFFB3E5FC)
-          ..style = PaintingStyle.fill;
-        canvas.drawCircle(Offset(w * 0.72, h * 0.54), w * 0.035, tearPaint);
-        break;
-
-      case MoodType.marah:
-        canvas.drawLine(
-          Offset(w * 0.26, h * 0.32),
-          Offset(w * 0.41, h * 0.38),
-          strokePaint,
-        );
-        canvas.drawLine(
-          Offset(w * 0.74, h * 0.32),
-          Offset(w * 0.59, h * 0.38),
-          strokePaint,
-        );
-        canvas.drawCircle(leftEye, eyeRadius, fillPaint);
-        canvas.drawCircle(rightEye, eyeRadius, fillPaint);
-        canvas.drawArc(
-          Rect.fromCenter(
-            center: Offset(w * 0.5, h * 0.67),
-            width: w * 0.26,
-            height: h * 0.16,
-          ),
-          math.pi + 0.2,
-          math.pi - 0.4,
-          false,
-          strokePaint,
-        );
-        break;
-
-      case MoodType.tenang:
-        canvas.drawArc(
-          Rect.fromCenter(
-            center: Offset(w * 0.35, h * 0.44),
-            width: w * 0.14,
-            height: h * 0.10,
-          ),
-          0.1,
-          math.pi - 0.2,
-          false,
-          strokePaint,
-        );
-        canvas.drawArc(
-          Rect.fromCenter(
-            center: Offset(w * 0.65, h * 0.44),
-            width: w * 0.14,
-            height: h * 0.10,
-          ),
-          0.1,
-          math.pi - 0.2,
-          false,
-          strokePaint,
-        );
-        canvas.drawArc(
-          Rect.fromCenter(
-            center: Offset(w * 0.5, h * 0.56),
-            width: w * 0.22,
-            height: h * 0.16,
-          ),
-          0.2,
-          math.pi - 0.4,
-          false,
-          strokePaint,
-        );
-        break;
-
-      case MoodType.cemas:
-        canvas.drawLine(
-          Offset(w * 0.26, h * 0.37),
-          Offset(w * 0.41, h * 0.32),
-          strokePaint,
-        );
-        canvas.drawLine(
-          Offset(w * 0.74, h * 0.37),
-          Offset(w * 0.59, h * 0.32),
-          strokePaint,
-        );
-        canvas.drawCircle(leftEye, eyeRadius, fillPaint);
-        canvas.drawCircle(rightEye, eyeRadius, fillPaint);
-        final wavePath = Path()
-          ..moveTo(w * 0.36, h * 0.62)
-          ..quadraticBezierTo(w * 0.43, h * 0.57, w * 0.50, h * 0.62)
-          ..quadraticBezierTo(w * 0.57, h * 0.67, w * 0.64, h * 0.62);
-        canvas.drawPath(wavePath, strokePaint);
-        break;
-
-      case MoodType.bersemangat:
-        canvas.drawCircle(leftEye, eyeRadius, fillPaint);
-        canvas.drawCircle(rightEye, eyeRadius, fillPaint);
-        canvas.drawCircle(Offset(w * 0.5, h * 0.60), w * 0.065, fillPaint);
-        break;
-    }
+    SvgPicture.asset(
+      MoodStyle.iconFor(mood),
+      width: w,
+      height: h,
+    );
   }
 
   @override

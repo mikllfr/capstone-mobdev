@@ -6,17 +6,17 @@ class MoodStyle {
   static Color colorFor(MoodType mood) {
     switch (mood) {
       case MoodType.senang:
-        return const Color(0xFFFFCA28);
+        return const Color(0xFFFFC247);
       case MoodType.sedih:
-        return const Color(0xFF42A5F5);
+        return const Color(0xFF5B9BF0);
       case MoodType.marah:
-        return const Color(0xFFEF5350);
+        return const Color(0xFFFF6B5B);
       case MoodType.tenang:
-        return const Color(0xFF26C6DA);
+        return const Color(0xFF4ECDC4);
       case MoodType.cemas:
-        return const Color(0xFF9575CD);
+        return const Color(0xFFB49AF2);
       case MoodType.bersemangat:
-        return const Color(0xFFF06292);
+        return const Color(0xFFFF7EB6);
     }
   }
 
