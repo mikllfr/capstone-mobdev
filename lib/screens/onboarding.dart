@@ -14,7 +14,6 @@ class OnboardingScreen extends StatefulWidget {
 }
 
 class _OnboardingScreenState extends State<OnboardingScreen> {
-  static const Color _primaryPurple = Color(0xFF4F3CC9);
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
@@ -163,7 +162,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 child: ElevatedButton(
                   onPressed: _onNextPressed,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _primaryPurple,
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(25),

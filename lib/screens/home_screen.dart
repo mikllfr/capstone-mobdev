@@ -1,3 +1,4 @@
+import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import '../models/mood_entry.dart';
 import '../services/mood_storage_service.dart';
@@ -167,7 +168,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final bgColor = AppColors.surface;
-    final accentPurple = AppColors.primary;
 
     final streak = _calculateStreak();
     final groupedEntries = _groupEntriesByDate();
@@ -215,7 +215,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _openAddMood,
-        backgroundColor: accentPurple,
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         shape: const CircleBorder(),
         elevation: 3,
@@ -229,21 +229,46 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       width: double.infinity,
       color: AppColors.surface,
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+      padding: const EdgeInsets.fromLTRB(20, 20, 18, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Halo, Mikail 👋',
-                style: Theme.of(context).textTheme.headlineMedium,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Halo, Mikail 👋',
+                      style: Theme.of(context).textTheme.headlineMedium,
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Bagaimana perasaanmu hari ini?',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              const SizedBox(height: 4),
-              Text(
-                'Bagaimana perasaanmu hari ini?',
-                style: Theme.of(context).textTheme.headlineSmall,
+              const SizedBox(width: 8),
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: AppColors.primarySubtle,
+                  shape: BoxShape.circle,
+                ),
+                alignment: Alignment.center,
+                child: Text(
+                  'M',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                    color: AppColors.primary,
+                  ),
+                ),
               ),
             ],
           ),
@@ -267,11 +292,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildEmptyState() {
-    final badgeBg = AppColors.primarySubtle;
-    final accentPurple = AppColors.primary;
-    final textPrimary = AppColors.textPrimary;
-    final textSecondary = AppColors.textSecondary;
-
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
@@ -281,13 +301,13 @@ class _HomeScreenState extends State<HomeScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: badgeBg,
+                color: AppColors.primarySubtle,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.mood,
                 size: 48,
-                color: accentPurple,
+                color: AppColors.primary,
               ),
             ),
             const SizedBox(height: 16),
@@ -296,7 +316,7 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
-                color: textPrimary,
+                color: AppColors.textPrimary,
               ),
             ),
             const SizedBox(height: 8),
@@ -305,7 +325,7 @@ class _HomeScreenState extends State<HomeScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13.5,
-                color: textSecondary,
+                color: AppColors.textSecondary,
               ),
             ),
           ],
@@ -341,11 +361,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 color: moodColor,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
+              child: SvgPicture.asset(
                 MoodStyle.iconFor(entry.moodType),
-                color: const Color(0xFF1F2328),
-                size: 26,
-              ),
+                width: 26,
+                height: 26,
+              )
             ),
             const SizedBox(width: 12),
             Expanded(

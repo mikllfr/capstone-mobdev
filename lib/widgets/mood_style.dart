@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/mood_entry.dart';
 
+
 class MoodStyle {
   static Color colorFor(MoodType mood) {
     switch (mood) {
@@ -19,20 +20,20 @@ class MoodStyle {
     }
   }
 
-  static IconData iconFor(MoodType mood) {
+    static String iconFor(MoodType mood) {
     switch (mood) {
       case MoodType.senang:
-        return Icons.sentiment_very_satisfied;
+        return 'assets/icons/happy.svg';
       case MoodType.sedih:
-        return Icons.sentiment_dissatisfied;
+        return 'assets/icons/sad.svg';
       case MoodType.marah:
-        return Icons.sentiment_very_dissatisfied;
+        return 'assets/icons/angry.svg';
       case MoodType.tenang:
-        return Icons.sentiment_satisfied_alt;
+        return 'assets/icons/calm.svg';
       case MoodType.cemas:
-        return Icons.sentiment_neutral;
+        return 'assets/icons/anxious.svg';
       case MoodType.bersemangat:
-        return Icons.mood;
+        return 'assets/icons/excited.svg';
     }
   }
 }

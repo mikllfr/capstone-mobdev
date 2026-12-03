@@ -1,3 +1,4 @@
+import 'package:flutter_svg/svg.dart';
 import 'package:material_ui/material_ui.dart';
 import '../models/mood_entry.dart';
 import '../widgets/mood_style.dart';
@@ -106,27 +107,21 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final bgColor = AppColors.surface;
     final cardBg = AppColors.surface;
-    final borderColor = AppColors.border;
-    final hintColor = AppColors.textSecondary;
-    final primaryPurple = AppColors.primary;
-    final textPrimary = AppColors.textPrimary;
-    final textSecondary = AppColors.textSecondary;
 
     return Scaffold(
-      backgroundColor: bgColor,
+      backgroundColor: AppColors.surface,
       appBar: AppBar(
-        backgroundColor: bgColor,
+        backgroundColor: AppColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new, color: textPrimary, size: 20),
+          icon: Icon(Icons.arrow_back_ios_new, color: AppColors.textPrimary, size: 20),
           onPressed: () => Navigator.pop(context),
         ),
         centerTitle: true,
         title: Text(
           _isEditing ? 'Edit Mood' : 'Tambah Mood',
-          style: Theme.of(context).textTheme.bodyMedium,
+          style: Theme.of(context).textTheme.headlineMedium,
         ),
       ),
       body: SafeArea(
@@ -153,7 +148,7 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                         ),
                         decoration: BoxDecoration(
                           color: cardBg,
-                          border: Border.all(color: borderColor),
+                          border: Border.all(color: AppColors.border),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Row(
@@ -161,7 +156,7 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                             Icon(
                               Icons.calendar_today_outlined,
                               size: 18,
-                              color: textSecondary,
+                              color: AppColors.textSecondary,
                             ),
                             const SizedBox(width: 10),
                             Expanded(
@@ -169,14 +164,14 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                                 _formatDateLabel(_selectedDateTime),
                                 style: TextStyle(
                                   fontSize: 14,
-                                  color: textPrimary,
+                                  color: AppColors.textPrimary,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),
                             Icon(
                               Icons.keyboard_arrow_down,
-                              color: textSecondary,
+                              color: AppColors.textSecondary,
                             ),
                           ],
                         ),
@@ -186,7 +181,7 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                     Text(
                       'Bagaimana perasaanmu?',
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: textSecondary,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -216,7 +211,7 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                                   : cardBg,
                               borderRadius: BorderRadius.circular(14),
                               border: Border.all(
-                                color: isSelected ? moodColor : borderColor,
+                                color: isSelected ? moodColor : AppColors.border,
                                 width: isSelected ? 2 : 1,
                               ),
                             ),
@@ -230,11 +225,11 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                                     color: moodColor,
                                     borderRadius: BorderRadius.circular(10),
                                   ),
-                                  child: Icon(
+                                  child: SvgPicture.asset(
                                     MoodStyle.iconFor(mood),
-                                    color: const Color(0xFF1F2328),
-                                    size: 22,
-                                  ),
+                                    width: 106,
+                                    height: 106,
+                                  )
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
@@ -244,7 +239,7 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                                     fontWeight: isSelected
                                         ? FontWeight.w700
                                         : FontWeight.w500,
-                                    color: textPrimary,
+                                    color: AppColors.textPrimary,
                                   ),
                                 ),
                               ],
@@ -257,31 +252,32 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                     Text(
                       'Catatan (opsional)',
                       style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: textSecondary,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                     const SizedBox(height: 8),
                     TextField(
                       controller: _noteController,
                       maxLines: 4,
-                      style: TextStyle(color: textPrimary),
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AppColors.textPrimary,
+                      ),
                       decoration: InputDecoration(
                         filled: true,
                         fillColor: cardBg,
                         hintText: 'Ceritakan apa yang sedang kamu rasakan...',
-                        hintStyle: TextStyle(
-                          color: hintColor,
-                          fontSize: 13,
+                        hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: AppColors.textSecondary,
                         ),
                         contentPadding: const EdgeInsets.all(14),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: BorderSide(color: borderColor),
+                          borderSide: BorderSide(color: AppColors.border),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
                           borderSide: BorderSide(
-                            color: primaryPurple,
+                            color: AppColors.primary,
                             width: 1.5,
                           ),
                         ),
@@ -299,7 +295,7 @@ class _AddEditMoodScreenState extends State<AddEditMoodScreen> {
                 child: ElevatedButton(
                   onPressed: _saveMood,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: primaryPurple,
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(25),
